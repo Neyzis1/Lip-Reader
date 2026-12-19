@@ -12,6 +12,10 @@ Viseme Desk is a Windows app that uses [Auto-AVSR](https://github.com/mpc001/aut
 
 Review the result under **Model prediction**. To save it as subtitles, choose **Add to editor → Apply captions → Export SRT**. You do not need to mute the original file. Recognition runs locally after setup.
 
+## Run a test with an AI agent
+
+[**Main Chat Prompt: Run a Viseme Desk Lip-Reading Test**](MAIN_CHAT_PROMPT.md). No video upload needed: the agent finds a clip, prepares a silent 10-second excerpt, runs Viseme Desk locally, and compares the raw prediction with the source. It needs web access and the ability to edit files and run apps on Windows.
+
 ## How it works
 
 The app uses **visual speech recognition**: it predicts words from a sequence of mouth movements. It is not speech-to-text from audio, and it does not reconstruct the speaker’s voice.
