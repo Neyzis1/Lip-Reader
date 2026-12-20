@@ -1,12 +1,14 @@
-# Viseme Desk
+# Lip Reader
 
-Viseme Desk is a Windows app that uses [Auto-AVSR](https://github.com/mpc001/auto_avsr) to suggest English captions from visible lip movement. It does not listen to the audio or upload your footage.
+Lip Reader is a Windows app that uses [Auto-AVSR](https://github.com/mpc001/auto_avsr) to suggest English captions from visible lip movement. It does not listen to the audio or upload your footage.
 
-[![Download Viseme Desk for Windows](https://img.shields.io/badge/Download-Windows%20v1.112-1679C4)](https://raw.githubusercontent.com/Neyzis1/Viseme-Desk/main/Viseme_Desk_v1.112_VSR_Windows.zip)
+[![Download Lip Reader for Windows](https://img.shields.io/badge/Download-Windows%20v1.112-1679C4)](https://raw.githubusercontent.com/Neyzis1/Viseme-Desk/main/Lip_Reader_v1.112_Windows.zip)
+
+> Lip Reader is the new name for Viseme Desk. The repository URL and [legacy Windows download](Viseme_Desk_v1.112_VSR_Windows.zip) remain unchanged.
 
 ## Start here: Windows x64
 
-1. **[Download the Windows ZIP](https://raw.githubusercontent.com/Neyzis1/Viseme-Desk/main/Viseme_Desk_v1.112_VSR_Windows.zip)** and extract the entire folder. GitHub does not preview this archive. If you land on the file page, click the download arrow next to **Raw**.
+1. **[Download the Windows ZIP](https://raw.githubusercontent.com/Neyzis1/Viseme-Desk/main/Lip_Reader_v1.112_Windows.zip)** and extract the entire folder. GitHub does not preview this archive. If you land on the file page, click the download arrow next to **Raw**.
 2. Install **64-bit Python 3.12** with the Windows Python launcher if you do not already have it. Run `SETUP_WINDOWS.cmd` once. Setup needs an internet connection and downloads the official recognition model (about 1 GB). The ZIP does not include that checkpoint.
 3. Run `START_WINDOWS.cmd` and keep its console window open. In the app, choose **Open video**, select **0.6–12 seconds** of clear speech, then click **Read lips** in **Captions**. If multiple faces are visible, click the intended speaker’s mouth on a frame within the selected range.
 
@@ -14,7 +16,7 @@ Review the result under **Model prediction**. To save it as subtitles, choose **
 
 ## Run a test with an AI agent
 
-[**Main Chat Prompt: Run a Viseme Desk Lip-Reading Test**](MAIN_CHAT_PROMPT.md). No video upload needed: the agent finds a clip, prepares a silent 10-second excerpt, runs Viseme Desk locally, and compares the raw prediction with the source. It needs web access and the ability to edit files and run apps on Windows.
+[**Main Chat Prompt: Run a Lip Reader Lip-Reading Test**](MAIN_CHAT_PROMPT.md). No video upload needed: the agent finds a clip, prepares a silent 10-second excerpt, runs Lip Reader locally, and compares the raw prediction with the source. It needs web access and the ability to edit files and run apps on Windows.
 
 ## How it works
 
@@ -29,7 +31,7 @@ flowchart LR
     E --> F["Export SRT"]
 ```
 
-| Stage | What Viseme Desk does |
+| Stage | What Lip Reader does |
 | --- | --- |
 | **Read the frames** | It decodes the selected segment at 25 frames per second. Audio and existing subtitles are not passed to the model. |
 | **Find the mouth** | MediaPipe estimates facial landmarks. The app aligns a 96 × 96 mouth crop for each frame and can stop if it loses the face or detects too little movement. |
@@ -48,7 +50,7 @@ flowchart LR
 
 | Component | Role |
 | --- | --- |
-| **Viseme Desk** | The local Windows workspace, mouth preview, clip selection, caption editor and SRT export. |
+| **Lip Reader** | The local Windows workspace, mouth preview, clip selection, caption editor and SRT export. |
 | **[Auto-AVSR by Ma et al.](https://doi.org/10.1109/ICASSP49357.2023.10096889)** | The research behind the visual speech model. The setup downloads the `vsr_trlrs2lrs3vox2avsp_base.pth` checkpoint separately; the archive includes attribution and licenses for bundled code. |
 | **[MediaPipe Face Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker)** | Face landmarks used to follow and align the mouth. Landmarks alone do not tell you which words were spoken. |
 
@@ -62,7 +64,7 @@ For a closer look: [Auto-AVSR mouth-cropping notebook](https://github.com/mpc001
 
 **Accuracy:** Start with one front-facing speaker in good lighting. The app produces a prediction for the selected segment, not a verified transcript or word-by-word timestamps. Review it against source audio before quoting someone.
 
-[Product white paper](Viseme_Desk_White_Paper.md) · [Reusable video and panel prompt](CHATGPT_VIDEO_PROMPT.md)
+[Product white paper](Lip_Reader_White_Paper.md) · [Reusable video and panel prompt](CHATGPT_VIDEO_PROMPT.md)
 
 <details>
 <summary>Verify the download (optional)</summary>
@@ -70,9 +72,9 @@ For a closer look: [Auto-AVSR mouth-cropping notebook](https://github.com/mpc001
 In PowerShell, from the folder where you saved the ZIP:
 
 ```powershell
-Get-FileHash .\Viseme_Desk_v1.112_VSR_Windows.zip -Algorithm SHA256
+Get-FileHash .\Lip_Reader_v1.112_Windows.zip -Algorithm SHA256
 ```
 
-Expected SHA-256: `9BDE2A452E550E1C2128571A7CF6C304AC9E054FF968E6DD135BC52110110794`
+Expected SHA-256: `193C0ABE63AB83F7CA963775EFB688E187818A3A1C4C24881A5009896B12BAE4`
 
-</details>
+</details>
