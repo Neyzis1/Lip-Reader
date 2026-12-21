@@ -1,14 +1,18 @@
 # Lip Reader
 
+> **New: Lip Reader v1.113 Beta.** Compare Auto-AVSR, MSP-VSR and MultiVSR on the same silent clip. [Download the beta for Windows](https://raw.githubusercontent.com/Neyzis1/Lip-Reader/main/Lip_Reader_v1.113_Compare_Beta_Windows.zip) · [Setup instructions](OPTIONAL_MODELS.md) · [AI comparison prompt](COMPARE_MODELS_PROMPT.md).
+>
+> The stable v1.112 download below is unchanged and runs Auto-AVSR only. The beta engines were tested together on Linux; the Windows package is experimental.
+
 Lip Reader is a Windows app that uses [Auto-AVSR](https://github.com/mpc001/auto_avsr) to suggest English captions from visible lip movement. It does not listen to the audio or upload your footage.
 
-[![Download Lip Reader for Windows](https://img.shields.io/badge/Download-Windows%20v1.112-1679C4)](https://raw.githubusercontent.com/Neyzis1/Viseme-Desk/main/Lip_Reader_v1.112_Windows.zip)
+[![Download Lip Reader for Windows](https://img.shields.io/badge/Download-Windows%20v1.112-1679C4)](https://raw.githubusercontent.com/Neyzis1/Lip-Reader/main/Lip_Reader_v1.112_Windows.zip)
 
 > Lip Reader is the new name for Viseme Desk. The repository URL and [legacy Windows download](Viseme_Desk_v1.112_VSR_Windows.zip) remain unchanged.
 
 ## Start here: Windows x64
 
-1. **[Download the Windows ZIP](https://raw.githubusercontent.com/Neyzis1/Viseme-Desk/main/Lip_Reader_v1.112_Windows.zip)** and extract the entire folder. GitHub does not preview this archive. If you land on the file page, click the download arrow next to **Raw**.
+1. **[Download the Windows ZIP](https://raw.githubusercontent.com/Neyzis1/Lip-Reader/main/Lip_Reader_v1.112_Windows.zip)** and extract the entire folder. GitHub does not preview this archive. If you land on the file page, click the download arrow next to **Raw**.
 2. Install **64-bit Python 3.12** with the Windows Python launcher if you do not already have it. Run `SETUP_WINDOWS.cmd` once. Setup needs an internet connection and downloads the official recognition model (about 1 GB). The ZIP does not include that checkpoint.
 3. Run `START_WINDOWS.cmd` and keep its console window open. In the app, choose **Open video**, select **0.6–12 seconds** of clear speech, then click **Read lips** in **Captions**. If multiple faces are visible, click the intended speaker’s mouth on a frame within the selected range.
 
@@ -16,7 +20,7 @@ Review the result under **Model prediction**. To save it as subtitles, choose **
 
 ## Run a test with an AI agent
 
-[**Main Chat Prompt: Run a Lip Reader Lip-Reading Test**](MAIN_CHAT_PROMPT.md). No video upload needed: the agent finds a clip, prepares a silent 10-second excerpt, runs Lip Reader locally, and compares the raw prediction with the source. It needs web access and the ability to edit files and run apps on Windows.
+[**Main Chat Prompt: Run a Lip Reader Lip-Reading Test**](MAIN_CHAT_PROMPT.md). This is the stable Auto-AVSR prompt. For the three-model beta, use the [AI comparison prompt](COMPARE_MODELS_PROMPT.md).
 
 ## How it works
 
@@ -77,4 +81,6 @@ Get-FileHash .\Lip_Reader_v1.112_Windows.zip -Algorithm SHA256
 
 Expected SHA-256: `193C0ABE63AB83F7CA963775EFB688E187818A3A1C4C24881A5009896B12BAE4`
 
-</details>
+</details>
+
+
